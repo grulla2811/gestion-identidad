@@ -135,6 +135,15 @@
             border-radius: 10px;
             font-size: 0.93rem;
         }
+        .alerta-error {
+            background: #fef2f2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
         .resultado-card {
             background: #faf8f4;
             border: 1px solid var(--borde);
@@ -232,12 +241,18 @@
             <input
                 type="text"
                 name="codigo"
-                value="{{ request('codigo') }}"
+                value="{{ old('codigo', request('codigo')) }}"
                 placeholder="EJ. PAS-2026-A1B2C3 O CED-2026-A1B2C3"
                 required
             >
             <button type="submit" class="btn-buscar">Buscar</button>
         </form>
+
+        @if ($errors->any())
+            <div class="alerta-error">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
         @if (request()->filled('codigo'))
             @if (isset($solicitud) && $solicitud)
@@ -268,9 +283,9 @@
                         </div>
                     </div>
 
-                    @if (!empty($solicitud->comentario_admin))
+                    @if (!empty($solicitud->notas_admin))
                         <div class="comentario-admin">
-                            <strong>Observación del organismo:</strong> {{ $solicitud->comentario_admin }}
+                            <strong>Observación del organismo:</strong> {{ $solicitud->notas_admin }}
                         </div>
                     @endif
                 </div>

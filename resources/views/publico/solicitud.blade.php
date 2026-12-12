@@ -182,10 +182,10 @@
         <h1>Solicitud de Cédula de Identidad o Pasaporte</h1>
         <p class="subtitulo">Completa tus datos como persona natural. Al enviar, recibirás un código único para rastrear tu trámite.</p>
 
-        @if (session('codigo_seguimiento'))
+        @if (session('codigo_generado'))
             <div class="alerta-exito">
                 <strong>¡Solicitud registrada!</strong> Tu código de seguimiento es:
-                <code>{{ session('codigo_seguimiento') }}</code>.
+                <code>{{ session('codigo_generado') }}</code>.
                 Guárdalo para consultar el estado de tu trámite.
             </div>
         @endif
@@ -280,5 +280,6 @@
         </form>
     </div>
 </div>
+
 </body>
 </html>

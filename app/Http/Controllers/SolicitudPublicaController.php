@@ -46,12 +46,6 @@ class SolicitudPublicaController extends Controller
 
             $solicitud = Solicitud::where('codigo_seguimiento', strtoupper(trim($request->codigo)))
                 ->first();
-
-            if (! $solicitud) {
-                return back()
-                    ->withInput()
-                    ->withErrors(['codigo' => 'No se encontró ninguna solicitud con ese código.']);
-            }
         }
 
         return view('publico.consultar', compact('solicitud'));

@@ -13,25 +13,32 @@ class AdminSolicitudController extends Controller
     {
         $totalSolicitudes = Solicitud::count();
 
-        $porEstado = [
-            'pendiente' => Solicitud::where('estado', 'pendiente')->count(),
-            'en_revision' => Solicitud::where('estado', 'en_revision')->count(),
-            'aprobada' => Solicitud::where('estado', 'aprobada')->count(),
-            'rechazada' => Solicitud::where('estado', 'rechazada')->count(),
-        ];
+        $porEstado = Solicitud::selectRaw('estado, COUNT(*) as total')
+            ->groupBy('estado')
+            ->pluck('total', 'estado');
 
-        $porTramite = [
-            'cedula_identidad' => Solicitud::where('tipo_tramite', 'cedula_identidad')->count(),
-            'pasaporte' => Solicitud::where('tipo_tramite', 'pasaporte')->count(),
-        ];
+        $porTramite = Solicitud::selectRaw('tipo_tramite, COUNT(*) as total')
+            ->groupBy('tipo_tramite')
+            ->pluck('total', 'tipo_tramite');
 
-        $recientes = Solicitud::latest()->take(5)->get();
+        $totalCedulas = (int) ($porTramite['cedula_identidad'] ?? 0);
+        $totalPasaportes = (int) ($porTramite['pasaporte'] ?? 0);
+        $pendientes = (int) ($porEstado['pendiente'] ?? 0);
+        $enRevision = (int) ($porEstado['en_revision'] ?? 0);
+        $aprobadas = (int) ($porEstado['aprobada'] ?? 0);
+        $rechazadas = (int) ($porEstado['rechazada'] ?? 0);
+
+        $ultimasSolicitudes = Solicitud::latest()->take(5)->get();
 
         return view('admin.dashboard', compact(
             'totalSolicitudes',
-            'porEstado',
-            'porTramite',
-            'recientes'
+            'totalCedulas',
+            'totalPasaportes',
+            'pendientes',
+            'enRevision',
+            'aprobadas',
+            'rechazadas',
+            'ultimasSolicitudes'
         ));
     }
 
